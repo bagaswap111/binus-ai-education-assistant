@@ -3,6 +3,7 @@
 import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import ThemeToggle from "@/components/theme-toggle"
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -26,8 +27,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen">
-      <aside className="flex w-56 flex-col border-r bg-zinc-50 p-4">
-        <div className="mb-6 text-lg font-bold">BINUS AI</div>
+      <aside className="flex w-56 flex-col border-r bg-card p-4">
+        <Link href="/dashboard" className="mb-6 block text-lg font-bold text-foreground">BINUS AI</Link>
         <nav className="flex flex-col gap-1">
           {navItems
             .filter((item) => !item.roles || (role && item.roles.includes(role)))
@@ -36,22 +37,27 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 key={item.href}
                 href={item.href}
                 className={`rounded-md px-3 py-2 text-sm font-medium ${
-                  pathname === item.href ? "bg-zinc-200 text-zinc-900" : "text-zinc-600 hover:bg-zinc-100"
+                  pathname === item.href ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:bg-accent"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
         </nav>
-        <div className="mt-auto pt-4 border-t">
-          <p className="mb-1 text-xs text-zinc-500">{session?.user?.email}</p>
-          <p className="mb-2 text-xs font-medium">{role}</p>
-          <button onClick={() => signOut()} className="w-full rounded-md bg-zinc-200 px-3 py-1.5 text-xs font-medium hover:bg-zinc-300">
+        <div className="mt-auto pt-4 border-t space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground truncate">{session?.user?.email}</p>
+              <p className="text-xs font-medium text-foreground">{role}</p>
+            </div>
+            <ThemeToggle />
+          </div>
+          <button onClick={() => signOut()} className="w-full rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground hover:opacity-80">
             Sign Out
           </button>
         </div>
       </aside>
-      <main className="flex-1 p-6">{children}</main>
+      <main className="flex-1 p-6 bg-background text-foreground">{children}</main>
     </div>
   )
 }

@@ -24,7 +24,7 @@ export async function proxy(req: NextRequest) {
   try {
     const payload = await decode({
       token,
-      secret: process.env.AUTH_SECRET,
+      secret: process.env.AUTH_SECRET!,
       salt: cookieName,
     })
     if (!payload) throw new Error("empty payload")
